@@ -8,14 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerRawMaterialIntake {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    complianceCleared: {
-      displayName: 'ComplianceCleared';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,32 +53,32 @@ export namespace registerRawMaterialIntake {
       nullable: false;
       type: 'string';
     };
-    intakeId: {
-      displayName: 'IntakeId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    moistureContent: {
-      displayName: 'MoistureContent';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    polarityBrix: {
-      displayName: 'PolarityBrix';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    receivedAt: {
-      displayName: 'ReceivedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    sourceOrigin: {
-      displayName: 'SourceOrigin';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -83,19 +95,17 @@ export namespace registerRawMaterialIntake {
       nullable: false;
       type: 'string';
     };
-    weightTonnes: {
-      displayName: 'WeightTonnes';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Registers a new cane or beet delivery batch into the intake record with initial quality metrics and compliance status.
+   * Confirm ISIC-1072 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly complianceCleared?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,89 +115,88 @@ export namespace registerRawMaterialIntake {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intakeId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly moistureContent: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly polarityBrix?: ActionParam.PrimitiveType<'double'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly receivedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceOrigin: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly weightTonnes: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new cane or beet delivery batch into the intake record with initial quality metrics and compliance status.
+     * Confirm ISIC-1072 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerRawMaterialIntake.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerRawMaterialIntake.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Registers a new cane or beet delivery batch into the intake record with initial quality metrics and compliance status.
+ * Confirm ISIC-1072 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [complianceCleared]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} intakeId
- * @param {ActionParam.PrimitiveType<"double">} moistureContent
- * @param {ActionParam.PrimitiveType<"double">} [polarityBrix]
- * @param {ActionParam.PrimitiveType<"timestamp">} [receivedAt]
- * @param {ActionParam.PrimitiveType<"string">} sourceOrigin
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} weightTonnes
  */
-export interface registerRawMaterialIntake extends ActionDefinition<registerRawMaterialIntake.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerRawMaterialIntake';
-    description: 'Registers a new cane or beet delivery batch into the intake record with initial quality metrics and compliance status.';
-    displayName: 'Register Raw Material Intake';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-1072 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      RawMaterialIntake: {
+      Isic1072SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerRawMaterialIntake.ParamsDefinition;
-    rid: 'ri.action.register-raw-material-intake';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-raw-material-intake';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: registerRawMaterialIntake.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'registerRawMaterialIntake';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'register-raw-material-intake';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerRawMaterialIntake: registerRawMaterialIntake = {
-  apiName: 'registerRawMaterialIntake',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'register-raw-material-intake',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

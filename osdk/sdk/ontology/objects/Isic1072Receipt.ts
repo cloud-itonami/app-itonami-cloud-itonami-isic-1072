@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessPhase } from './ProcessPhase.js';
-import type { QualityInspection } from './QualityInspection.js';
+import type { Isic1072SchemeEntry } from './Isic1072SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FinishedProductBatch {
+export namespace Isic1072Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatchedAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logisticsDispatched'
-    | 'phaseId'
-    | 'productGrade'
-    | 'sulfiteLabelingRequired'
-    | 'totalWeightTonnes'
-    | 'traceabilityChain'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly inspections: QualityInspection.ObjectSet;
-    readonly phase: $SingleLinkAccessor<ProcessPhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1072SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +70,39 @@ export namespace FinishedProductBatch {
     /**
      *   property status: active
      *
-     *   display name: 'LogisticsDispatched'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logisticsDispatched: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProductGrade'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly productGrade: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SulfiteLabelingRequired'
+     *   display name: 'RootCid'
      */
-    readonly sulfiteLabelingRequired: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightTonnes'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalWeightTonnes: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TraceabilityChain'
+     *   display name: 'StorageBackend'
      */
-    readonly traceabilityChain: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace FinishedProductBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FinishedProductBatch, FinishedProductBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1072Receipt, Isic1072Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductBatch.Props = keyof FinishedProductBatch.Props,
-  > = $Osdk.Instance<FinishedProductBatch, OPTIONS, K>;
+    K extends keyof Isic1072Receipt.Props = keyof Isic1072Receipt.Props,
+  > = $Osdk.Instance<Isic1072Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FinishedProductBatch.Props = keyof FinishedProductBatch.Props,
+    K extends keyof Isic1072Receipt.Props = keyof Isic1072Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FinishedProductBatch extends $ObjectTypeDefinition {
+export interface Isic1072Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FinishedProductBatch';
-  primaryKeyApiName: 'batchId';
+  apiName: 'Isic1072Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FinishedProductBatch.ObjectSet;
-    props: FinishedProductBatch.Props;
-    linksType: FinishedProductBatch.Links;
-    strictProps: FinishedProductBatch.StrictProps;
-    requiredProps: 'batchId';
-    apiName: 'FinishedProductBatch';
-    description: 'A completed batch of refined sugar ready for labeling, packaging, and logistics dispatch, with full traceability from intake to inspection.';
-    displayName: 'Finished Product Batch';
+    objectSet: Isic1072Receipt.ObjectSet;
+    props: Isic1072Receipt.Props;
+    linksType: Isic1072Receipt.Links;
+    strictProps: Isic1072Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1072Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1072.';
+    displayName: 'ISIC-1072 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,30 @@ export interface FinishedProductBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspections: $ObjectMetadata.Link<QualityInspection, true>;
-      phase: $ObjectMetadata.Link<ProcessPhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1072SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'batchId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +205,39 @@ export interface FinishedProductBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogisticsDispatched'
+       *   display name: 'OntologyVerificationState'
        */
-      logisticsDispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'ReceiptId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductGrade'
+       *   display name: 'RepositoryAnchorId'
        */
-      productGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SulfiteLabelingRequired'
+       *   display name: 'RootCid'
        */
-      sulfiteLabelingRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightTonnes'
+       *   display name: 'SchemeEntryId'
        */
-      totalWeightTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TraceabilityChain'
+       *   display name: 'StorageBackend'
        */
-      traceabilityChain: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface FinishedProductBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FinishedProductBatch';
+    rid: 'ri.Isic1072Receipt';
     status: 'ACTIVE';
-    titleProperty: 'batchId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FinishedProductBatch = {
+export const Isic1072Receipt = {
   type: 'object',
-  apiName: 'FinishedProductBatch',
+  apiName: 'Isic1072Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'batchId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FinishedProductBatch',
+    rid: 'ri.Isic1072Receipt',
   },
-} satisfies FinishedProductBatch & { internalDoNotUseMetadata: { rid: string } } as FinishedProductBatch;
+} satisfies Isic1072Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1072Receipt;
