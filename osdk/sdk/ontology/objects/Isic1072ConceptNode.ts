@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FinishedProductBatch } from './FinishedProductBatch.js';
+import type { Isic1072SchemeEntry } from './Isic1072SchemeEntry.js';
+import type { Isic1072CrosswalkEdge } from './Isic1072CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,52 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityInspection {
+export namespace Isic1072ConceptNode {
   export type PropertyKeys =
-    | 'ashContentPercent'
-    | 'batchId'
-    | 'batchReference'
-    | 'colorIcumsa'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionId'
-    | 'moisturePercent'
-    | 'polarizationBrix'
-    | 'so2ResiduePpm'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batch: $SingleLinkAccessor<FinishedProductBatch>;
+    readonly crosswalkEdges: Isic1072CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1072SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AshContentPercent'
+     *   display name: 'CanonicalLabel'
      */
-    readonly ashContentPercent: $PropType['double'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchReference'
+     *   display name: 'ClassificationCode'
      */
-    readonly batchReference: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ColorIcumsa'
+     *   display name: 'ConceptNodeId'
      */
-    readonly colorIcumsa: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -88,27 +91,33 @@ export namespace QualityInspection {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionId'
+     *   display name: 'HierarchyDepth'
      */
-    readonly inspectionId: $PropType['string'];
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoisturePercent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly moisturePercent: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolarizationBrix'
+     *   display name: 'ParentConceptCode'
      */
-    readonly polarizationBrix: $PropType['double'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'So2ResiduePpm'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly so2ResiduePpm: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace QualityInspection {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityInspection, QualityInspection.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1072ConceptNode, Isic1072ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspection.Props = keyof QualityInspection.Props,
-  > = $Osdk.Instance<QualityInspection, OPTIONS, K>;
+    K extends keyof Isic1072ConceptNode.Props = keyof Isic1072ConceptNode.Props,
+  > = $Osdk.Instance<Isic1072ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityInspection.Props = keyof QualityInspection.Props,
+    K extends keyof Isic1072ConceptNode.Props = keyof Isic1072ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityInspection extends $ObjectTypeDefinition {
+export interface Isic1072ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityInspection';
-  primaryKeyApiName: 'inspectionId';
+  apiName: 'Isic1072ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityInspection.ObjectSet;
-    props: QualityInspection.Props;
-    linksType: QualityInspection.Links;
-    strictProps: QualityInspection.StrictProps;
-    requiredProps: 'inspectionId';
-    apiName: 'QualityInspection';
-    description: 'A recorded quality inspection event covering moisture, polarization, color, ash content, granulation, and SO2 residue measurements on a product batch.';
-    displayName: 'Quality Inspection';
+    objectSet: Isic1072ConceptNode.ObjectSet;
+    props: Isic1072ConceptNode.Props;
+    linksType: Isic1072ConceptNode.Links;
+    strictProps: Isic1072ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1072ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1072 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,42 +169,43 @@ export interface QualityInspection extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batch: $ObjectMetadata.Link<FinishedProductBatch, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1072CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1072SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'inspectionId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AshContentPercent'
+       *   display name: 'CanonicalLabel'
        */
-      ashContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchReference'
+       *   display name: 'ClassificationCode'
        */
-      batchReference: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ColorIcumsa'
+       *   display name: 'ConceptNodeId'
        */
-      colorIcumsa: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +233,33 @@ export interface QualityInspection extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionId'
+       *   display name: 'HierarchyDepth'
        */
-      inspectionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoisturePercent'
+       *   display name: 'OntologyVerificationState'
        */
-      moisturePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolarizationBrix'
+       *   display name: 'ParentConceptCode'
        */
-      polarizationBrix: $PropertyDef<'double', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'So2ResiduePpm'
+       *   display name: 'RepositoryAnchorId'
        */
-      so2ResiduePpm: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface QualityInspection extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityInspection';
+    rid: 'ri.Isic1072ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'inspectionId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityInspection = {
+export const Isic1072ConceptNode = {
   type: 'object',
-  apiName: 'QualityInspection',
+  apiName: 'Isic1072ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'inspectionId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityInspection',
+    rid: 'ri.Isic1072ConceptNode',
   },
-} satisfies QualityInspection & { internalDoNotUseMetadata: { rid: string } } as QualityInspection;
+} satisfies Isic1072ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1072ConceptNode;
